@@ -27,7 +27,7 @@ class EmployeeRepository(
                 throw IOException("Server returned HTTP error ${response.code()}: ${response.message()}")
             }
 
-            val bodyString = response.body()?.string()
+            val bodyString = response.body()?.use { it.string() }
                 ?: throw IOException("Empty response received from server.")
 
             NetworkUtils.parseEmployeesJson(bodyString)

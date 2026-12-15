@@ -74,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:layout_marginEnd="6dp"
-            android:text="•"
+            android:text="@string/dot_separator"
             android:textColor="@color/text_tertiary"
             android:textSize="14sp"
             app:layout_constraintTop_toTopOf="@id/tvEmployeeAge"
@@ -86,12 +86,18 @@
             android:id="@+id/tvEmployeeSalary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:textColor="@color/secondary"
             android:textSize="14sp"
             android:textStyle="bold"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintHorizontal_bias="0"
             app:layout_constraintTop_toTopOf="@id/tvEmployeeAge"
             app:layout_constraintBottom_toBottomOf="@id/tvEmployeeAge"
             app:layout_constraintStart_toEndOf="@id/tvDotSeparator"
+            app:layout_constraintEnd_toStartOf="@id/ivChevron"
             tools:text="₹17,000 / mo" />
 
         <!-- Navigation Chevron Indicator -->

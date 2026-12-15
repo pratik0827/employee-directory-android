@@ -49,6 +49,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        binding.swipeRefreshLayout.setColorSchemeResources(
+            com.example.employeedetails.R.color.primary,
+            com.example.employeedetails.R.color.secondary
+        )
+        binding.swipeRefreshLayout.setProgressBackgroundColorSchemeResource(
+            com.example.employeedetails.R.color.surface_light
+        )
+
         binding.swipeRefreshLayout.setOnRefreshListener {
             viewModel.loadEmployees()
         }

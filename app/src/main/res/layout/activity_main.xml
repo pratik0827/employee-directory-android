@@ -4,8 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:layout_height="match_parent">
 
     <!-- Top App Bar -->
     <com.google.android.material.appbar.AppBarLayout
@@ -110,7 +109,7 @@
                 android:layout_marginTop="20dp"
                 android:text="@string/retry"
                 app:cornerRadius="24dp"
-                app:icon="@android:drawable/ic_menu_rotate"
+                app:icon="@drawable/ic_refresh"
                 app:iconGravity="textStart" />
 
         </LinearLayout>

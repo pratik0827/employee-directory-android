@@ -1,6 +1,5 @@
 package com.example.employeedetails.ui
 
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
@@ -8,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.employeedetails.R
 import com.example.employeedetails.databinding.ActivityEmployeeDetailBinding
 import com.example.employeedetails.model.Employee
-import kotlin.math.abs
 
 /**
  * Detail Activity displaying comprehensive information for the selected employee.
@@ -17,16 +15,6 @@ import kotlin.math.abs
 class EmployeeDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityEmployeeDetailBinding
-
-    private val avatarColorPalette = intArrayOf(
-        Color.parseColor("#3B82F6"),
-        Color.parseColor("#8B5CF6"),
-        Color.parseColor("#EC4899"),
-        Color.parseColor("#10B981"),
-        Color.parseColor("#F59E0B"),
-        Color.parseColor("#06B6D4"),
-        Color.parseColor("#6366F1")
-    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,20 +41,22 @@ class EmployeeDetailActivity : AppCompatActivity() {
             return
         }
 
+        val displayName = employee.displayName(getString(R.string.unknown_employee))
+
         with(binding) {
-            // Dynamic avatar tinting consistent with the list screen
-            val colorIndex = abs(employee.name.hashCode()) % avatarColorPalette.size
-            tvDetailAvatar.background.setTint(avatarColorPalette[colorIndex])
-            tvDetailAvatar.text = employee.initial
+            AvatarUtils.bindAvatar(tvDetailAvatar, employee.name, employee.initial)
 
             // Header summary
-            tvDetailNameHeader.text = employee.name
+            tvDetailNameHeader.text = displayName
 
             // Detailed structured attributes
-            tvDetailFullName.text = employee.name
+            tvDetailFullName.text = displayName
             tvDetailAge.text = getString(R.string.label_years, employee.age)
             tvDetailSalary.text = getString(R.string.label_salary_formatted, employee.salary)
-            tvDetailAnnualSalary.text = getString(R.string.label_annual_salary_formatted, employee.salary * 12)
+            tvDetailAnnualSalary.text = getString(
+                R.string.label_annual_salary_formatted,
+                employee.salary.toLong() * 12L
+            )
         }
     }
 

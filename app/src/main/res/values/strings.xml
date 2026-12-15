@@ -1,8 +1,9 @@
 <resources>
     <string name="app_name">Employee Directory</string>
     <string name="title_employee_detail">Employee Details</string>
-    
+
     <!-- Labels -->
+    <string name="section_employee_info">Employee Information</string>
     <string name="label_name">Full Name</string>
     <string name="label_age">Age</string>
     <string name="label_salary">Salary</string>
@@ -12,7 +13,16 @@
     <string name="label_annual_salary_formatted">₹%1$,d / year</string>
     <string name="label_status">Employment Status</string>
     <string name="status_active">Full-time Active</string>
-    
+    <string name="unknown_employee">Unknown Employee</string>
+
+    <!-- List item strings -->
+    <string name="employee_age_short">Age: %1$d yrs</string>
+    <string name="employee_salary_short">%1$s / mo</string>
+    <string name="dot_separator">•</string>
+
+    <!-- Accessibility -->
+    <string name="cd_navigate_back">Back</string>
+
     <!-- State strings -->
     <string name="loading_employees">Loading employees…</string>
     <string name="no_employees_found">No employee records available.</string>

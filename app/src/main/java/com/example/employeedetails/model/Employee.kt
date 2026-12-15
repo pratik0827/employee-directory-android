@@ -46,6 +46,11 @@ data class Employee(
      */
     val initial: String
         get() = name.trim().take(1).uppercase(Locale.getDefault()).ifEmpty { "?" }
+
+    /**
+     * Returns a non-blank display name, falling back to [fallback] if the name is blank.
+     */
+    fun displayName(fallback: String): String = name.trim().ifEmpty { fallback }
 }
 
 /**

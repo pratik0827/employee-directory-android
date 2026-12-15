@@ -1,14 +1,14 @@
 package com.example.employeedetails.adapter
 
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.employeedetails.R
 import com.example.employeedetails.databinding.ItemEmployeeBinding
 import com.example.employeedetails.model.Employee
-import kotlin.math.abs
+import com.example.employeedetails.ui.AvatarUtils
 
 /**
  * RecyclerView Adapter utilizing [ListAdapter] and [DiffUtil] for smooth animations,
@@ -17,17 +17,6 @@ import kotlin.math.abs
 class EmployeeAdapter(
     private val onItemClick: (Employee) -> Unit
 ) : ListAdapter<Employee, EmployeeAdapter.EmployeeViewHolder>(EmployeeDiffCallback()) {
-
-    // Palette for assigning distinct, consistent colors to employee avatars
-    private val avatarColorPalette = intArrayOf(
-        Color.parseColor("#3B82F6"), // Blue
-        Color.parseColor("#8B5CF6"), // Purple
-        Color.parseColor("#EC4899"), // Pink
-        Color.parseColor("#10B981"), // Emerald
-        Color.parseColor("#F59E0B"), // Amber
-        Color.parseColor("#06B6D4"), // Cyan
-        Color.parseColor("#6366F1")  // Indigo
-    )
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EmployeeViewHolder {
         val binding = ItemEmployeeBinding.inflate(
@@ -39,10 +28,7 @@ class EmployeeAdapter(
     }
 
     override fun onBindViewHolder(holder: EmployeeViewHolder, position: Int) {
-        val employee = getItem(position)
-        val colorIndex = abs(employee.name.hashCode()) % avatarColorPalette.size
-        val avatarColor = avatarColorPalette[colorIndex]
-        holder.bind(employee, avatarColor)
+        holder.bind(getItem(position))
     }
 
     class EmployeeViewHolder(
@@ -50,14 +36,14 @@ class EmployeeAdapter(
         private val onItemClick: (Employee) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(employee: Employee, avatarColor: Int) {
+        fun bind(employee: Employee) {
+            val context = binding.root.context
             with(binding) {
-                tvAvatar.text = employee.initial
-                tvAvatar.background.setTint(avatarColor)
+                AvatarUtils.bindAvatar(tvAvatar, employee.name, employee.initial)
 
-                tvEmployeeName.text = employee.name
-                tvEmployeeAge.text = "Age: ${employee.age} yrs"
-                tvEmployeeSalary.text = "${employee.formattedSalary} / mo"
+                tvEmployeeName.text = employee.displayName(context.getString(R.string.unknown_employee))
+                tvEmployeeAge.text = context.getString(R.string.employee_age_short, employee.age)
+                tvEmployeeSalary.text = context.getString(R.string.employee_salary_short, employee.formattedSalary)
 
                 root.setOnClickListener {
                     onItemClick(employee)
@@ -68,8 +54,9 @@ class EmployeeAdapter(
 
     private class EmployeeDiffCallback : DiffUtil.ItemCallback<Employee>() {
         override fun areItemsTheSame(oldItem: Employee, newItem: Employee): Boolean {
-            // Identifying uniqueness: name + age + salary
-            return oldItem.name == newItem.name && oldItem.age == newItem.age
+            return oldItem.name == newItem.name &&
+                oldItem.age == newItem.age &&
+                oldItem.salary == newItem.salary
         }
 
         override fun areContentsTheSame(oldItem: Employee, newItem: Employee): Boolean {

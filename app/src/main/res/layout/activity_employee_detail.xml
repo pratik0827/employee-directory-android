@@ -4,8 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:layout_height="match_parent">
 
     <!-- Top App Bar -->
     <com.google.android.material.appbar.AppBarLayout
@@ -20,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_arrow_back"
-            app:navigationContentDescription="Back"
+            app:navigationContentDescription="@string/cd_navigate_back"
             app:title="@string/title_employee_detail"
             app:titleCentered="false"
             app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
@@ -124,7 +123,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
-                        android:text="Employee Information"
+                        android:text="@string/section_employee_info"
                         android:textColor="@color/primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
